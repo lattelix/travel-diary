@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник путешествий</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Page -->
+        <div id="auth-page" class="page">
+            <div class="container">
+                <div class="auth-container">
+                    <h1>Дневник путешествий</h1>
+                    <p class="auth-description">Сохраните свои незабываемые путешествия и откройте для себя новые места от других путешественников</p>
+                    
+                    <div id="login-form" class="auth-form">
+                        <h2>Вход в систему</h2>
+                        <form>
+                            <div class="form-group">
+                                <label for="login-email" class="form-label">Email</label>
+                                <input type="email" id="login-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password" class="form-label">Пароль</label>
+                                <input type="password" id="login-password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width">Войти</button>
+                        </form>
+                        <p class="auth-switch">Нет аккаунта? <a href="#" id="show-register">Зарегистрироваться</a></p>
+                    </div>
+
+                    <div id="register-form" class="auth-form hidden">
+                        <h2>Регистрация</h2>
+                        <form>
+                            <div class="form-group">
+                                <label for="register-firstName" class="form-label">Имя</label>
+                                <input type="text" id="register-firstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-lastName" class="form-label">Фамилия</label>
+                                <input type="text" id="register-lastName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email" class="form-label">Email</label>
+                                <input type="email" id="register-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password" class="form-label">Пароль</label>
+                                <input type="password" id="register-password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width">Зарегистрироваться</button>
+                        </form>
+                        <p class="auth-switch">Уже есть аккаунт? <a href="#" id="show-login">Войти</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page hidden">
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1>Дневник путешествий</h1>
+                        <div class="header-actions">
+                            <span id="user-greeting">Добро пожаловать!</span>
+                            <button id="logout-btn" class="btn btn--outline">Выйти</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <div class="dashboard-actions">
+                    <button id="add-travel-btn" class="btn btn--primary">Добавить новое путешествие</button>
+                    <button id="view-all-travels-btn" class="btn btn--secondary">Просмотреть все путешествия</button>
+                </div>
+
+                <section class="my-travels">
+                    <h2>Мои путешествия</h2>
+                    <div id="my-travels-list" class="travels-grid"></div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Add Travel Page -->
+        <div id="add-travel-page" class="page hidden">
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1>Добавить путешествие</h1>
+                        <button id="back-to-dashboard" class="btn btn--outline">Назад к дашборду</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <form id="add-travel-form" class="travel-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="travel-title" class="form-label">Название путешествия</label>
+                            <input type="text" id="travel-title" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travel-description" class="form-label">Описание</label>
+                        <textarea id="travel-description" class="form-control" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Местоположение</h3>
+                        <button type="button" id="get-location-btn" class="btn btn--secondary">Определить мою геолокацию</button>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="travel-latitude" class="form-label">Широта</label>
+                                <input type="number" id="travel-latitude" class="form-control" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="travel-longitude" class="form-label">Долгота</label>
+                                <input type="number" id="travel-longitude" class="form-control" step="any" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="travel-address" class="form-label">Адрес</label>
+                            <input type="text" id="travel-address" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travel-image" class="form-label">URL изображения</label>
+                        <input type="url" id="travel-image" class="form-control" required>
+                        <div id="image-preview" class="image-preview hidden"></div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Стоимость</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="travel-cost" class="form-label">Сумма</label>
+                                <input type="number" id="travel-cost" class="form-control" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="travel-currency" class="form-label">Валюта</label>
+                                <select id="travel-currency" class="form-control" required>
+                                    <option value="RUB">₽ Российский рубль</option>
+                                    <option value="USD">$ Доллар США</option>
+                                    <option value="EUR">€ Евро</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travel-cultural-sites" class="form-label">Места культурного наследия</label>
+                        <textarea id="travel-cultural-sites" class="form-control" rows="3" placeholder="Перечислите места культурного наследия через запятую" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">Сохранить путешествие</button>
+                        <button type="button" id="cancel-travel-btn" class="btn btn--outline">Отмена</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+
+        <!-- All Travels Page -->
+        <div id="all-travels-page" class="page hidden">
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1>Все путешествия</h1>
+                        <button id="back-to-dashboard-2" class="btn btn--outline">Назад к дашборду</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <div class="travels-filter">
+                    <label>
+                        <input type="radio" name="travel-filter" value="all" checked> Все путешествия
+                    </label>
+                    <label>
+                        <input type="radio" name="travel-filter" value="my"> Мои путешествия
+                    </label>
+                </div>
+
+                <div id="all-travels-list" class="travels-grid"></div>
+            </main>
+        </div>
+
+        <!-- Travel Detail Page -->
+        <div id="travel-detail-page" class="page hidden">
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1 id="travel-detail-title">Детали путешествия</h1>
+                        <div class="header-actions">
+                            <button id="edit-travel-btn" class="btn btn--secondary hidden">Редактировать</button>
+                            <button id="back-to-travels" class="btn btn--outline">Назад</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <div id="travel-detail-content" class="travel-detail"></div>
+            </main>
+        </div>
+
+        <!-- Edit Travel Page -->
+        <div id="edit-travel-page" class="page hidden">
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1>Редактировать путешествие</h1>
+                        <button id="back-to-detail" class="btn btn--outline">Назад</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <form id="edit-travel-form" class="travel-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-travel-title" class="form-label">Название путешествия</label>
+                            <input type="text" id="edit-travel-title" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-travel-description" class="form-label">Описание</label>
+                        <textarea id="edit-travel-description" class="form-control" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Местоположение</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-travel-latitude" class="form-label">Широта</label>
+                                <input type="number" id="edit-travel-latitude" class="form-control" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-travel-longitude" class="form-label">Долгота</label>
+                                <input type="number" id="edit-travel-longitude" class="form-control" step="any" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-travel-address" class="form-label">Адрес</label>
+                            <input type="text" id="edit-travel-address" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-travel-image" class="form-label">URL изображения</label>
+                        <input type="url" id="edit-travel-image" class="form-control" required>
+                        <div id="edit-image-preview" class="image-preview hidden"></div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Стоимость</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-travel-cost" class="form-label">Сумма</label>
+                                <input type="number" id="edit-travel-cost" class="form-control" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-travel-currency" class="form-label">Валюта</label>
+                                <select id="edit-travel-currency" class="form-control" required>
+                                    <option value="RUB">₽ Российский рубль</option>
+                                    <option value="USD">$ Доллар США</option>
+                                    <option value="EUR">€ Евро</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-travel-cultural-sites" class="form-label">Места культурного наследия</label>
+                        <textarea id="edit-travel-cultural-sites" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">Сохранить изменения</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn--outline">Отмена</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
